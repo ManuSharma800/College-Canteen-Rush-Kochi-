@@ -6,7 +6,63 @@ DATA_PATH = Path("data/raw/train.csv")
 
 
 def inspect_data():
+    
     df = pd.read_csv(DATA_PATH)
+    print("Correlation with target:")
+    print(df[["plates_sold", "plates_counted_by_cashier"]].corr())
+
+    print("\nSample rows:")
+    print(df[["record_id", "plates_sold", "plates_counted_by_cashier"]].head(10))
+    """for col in df.select_dtypes(include="object").columns:
+        print(f"\n{col}:")
+        print(df[col].value_counts().to_string())
+
+    df = df.sort_values("date").reset_index(drop=True)
+    same = df["temp_c"].eq(df["temp_c"].shift())
+    run_id = (~same).cumsum()
+
+    runs = (
+        df.groupby(run_id)
+        .agg(
+            value=("temp_c", "first"),
+            count=("temp_c", "size"),
+            start_date=("date", "first"),
+            end_date=("date", "last"),
+        )
+        .sort_values("count", ascending=False)
+    )
+
+    print(runs.head(5).to_string(index=False))
+    # Check for common sentinel values in numeric columns
+    numeric_cols = df.select_dtypes(include="number").columns
+
+    for col in numeric_cols:
+        counts = df[col].value_counts()
+        sentinels = counts[counts.index.isin([-999, -99, 999, 9999, -1])]
+        if not sentinels.empty:
+            print(f"\nPossible sentinel values in {col}:")
+            print(sentinels)
+    # Confirming that the sentinel values are present or not.
+    print("\nRow containing students_on_campus = 999:")
+    print(df.loc[df["students_on_campus"] == 999].to_string(index=False))
+
+    print("\nStudents-on-campus summary:")
+    print(df["students_on_campus"].describe())
+    print("\nMost common values:")
+    print(df["students_on_campus"].value_counts().head(15))
+    # Check for possible 10x target typos
+    suspects = df[
+        (df["plates_sold"] >= df["plates_counted_by_cashier"] * 8) &
+        (df["plates_sold"] <= df["plates_counted_by_cashier"] * 12)
+    ]
+
+    print("\nPossible 10x target typos:")
+    print(suspects[[
+        "record_id",
+        "plates_counted_by_cashier",
+        "plates_sold"
+    ]].to_string(index=False))
+    print("Count:", len(suspects))
     # Unit-mix check: compare menu prices by block
     print("\nMenu price summary by block:")
     print(df.groupby("block")["menu_price_rs"].agg(
@@ -81,7 +137,6 @@ def inspect_data():
     print("\nLongest consecutive temperature run:", longest_run)
     print("\nMost frequent temperatures:")
     print(df["temp_c"].value_counts().head(15))
-
-
+"""
 if __name__ == "__main__":
     inspect_data()
