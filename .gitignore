@@ -7,4 +7,6 @@ __pycache__/
 .venv/
 venv/
 mlruns/
+mlflow.db
 mlartifacts/
+__pycache__/
