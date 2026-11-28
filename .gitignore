@@ -1,0 +1,10 @@
+# Faculty handout folder: contains the raw CSVs, never commit it
+Details/
+
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+venv/
+mlruns/
+mlartifacts/
