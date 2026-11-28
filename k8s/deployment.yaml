@@ -1,0 +1,38 @@
+
+apiVersion: apps/v1
+kind: Deployment
+
+metadata:
+  name: mp188-api
+  labels:
+    app: mp188-api
+
+spec:
+  replicas: 2
+
+  selector:
+    matchLabels:
+      app: mp188-api
+
+  template:
+    metadata:
+      labels:
+        app: mp188-api
+
+    spec:
+      containers:
+        - name: mp188-api
+          image: mp188-api:1.0
+          imagePullPolicy: IfNotPresent
+
+          ports:
+            - containerPort: 8000
+              protocol: TCP
+
+          resources:
+            requests:
+              cpu: 100m
+              memory: 128Mi
+            limits:
+              cpu: 500m
+              memory: 512Mi
