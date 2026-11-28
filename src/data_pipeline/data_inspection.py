@@ -183,8 +183,19 @@ def inspect_temperature_sensor(df):
 def inspect_data():
     """Load the training dataset and run all inspection checks."""
     df = pd.read_csv(DATA_PATH)
+    typo_ids = [
+        "R00106", "R00208", "R00277", "R00299", "R00643",
+        "R00738", "R00833", "R00849", "R00869",
+    ]
 
-    inspect_basic_data(df)
+    check = df[df["record_id"].isin(typo_ids)][
+        ["record_id", "plates_counted_by_cashier", "plates_sold"]
+    ].copy()
+
+    check["corrected_plates_sold"] = check["plates_sold"] / 10
+
+    print(check.to_string(index=False))
+    """inspect_basic_data(df)
     inspect_duplicates(df)
     inspect_categorical_columns(df)
     inspect_leaking_column(df)
@@ -192,6 +203,6 @@ def inspect_data():
     inspect_menu_prices(df)
     inspect_sentinels(df)
     inspect_temperature_sensor(df)
-
+"""
 if __name__ == "__main__":
     inspect_data()
