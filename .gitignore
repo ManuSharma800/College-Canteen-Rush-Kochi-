@@ -9,4 +9,9 @@ venv/
 mlruns/
 mlflow.db
 mlartifacts/
+HEAD
+
+mlflow.db
+
 __pycache__/
+origin/main
