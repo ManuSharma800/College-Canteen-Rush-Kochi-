@@ -12,17 +12,17 @@ data_issues:
     present: null
     column: null           # the column that must not be used as a feature
   unit_mixup:
-    present: null
-    column: null           # the column recorded in a different unit
-    group_value: null      # the value of block whose rows are affected
-    factor: null           # wrong value = right value x factor
+    present: true
+    column: menu_price_rs           # the column recorded in a different unit
+    group_value: B-Block      # the value of block whose rows are affected
+    factor: 100           # wrong value = right value x factor
   sentinel_value:
     present: null
     column: null
     value: null            # the special number typed instead of a blank
     count: null            # how many rows have it
   duplicate_rows:
-    present: True
+    present: true
     count: 40            # number of EXTRA copies (rows you would delete)
   stuck_sensor:
     present: null
