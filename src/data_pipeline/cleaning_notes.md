@@ -1,0 +1,4 @@
+-> 40 duplicate rows removed
+-> 484 B-Block prices divided by 100
+-> 9 listed record_ids had plates_sold divided by 10
+-> plates_counted_by_cashier is excluded from model features due to leakage
