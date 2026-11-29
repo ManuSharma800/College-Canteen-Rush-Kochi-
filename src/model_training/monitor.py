@@ -70,7 +70,7 @@ def main():
         champion = v2
     print(f"v2 registered as version {mv.version}; champion = {'v2' if promote else 'v1'}")
 
-    # 4) holdout predictions with the champion
+    # 4) holdout predictions with  champion
     hold = pd.read_csv(HOLDOUT)
     pred = champion.predict(hold[FEATURES]).clip(min=0)
     Path(OUT).parent.mkdir(exist_ok=True)
