@@ -7,11 +7,9 @@ __pycache__/
 .venv/
 venv/
 mlruns/
-mlflow.db
 mlartifacts/
 HEAD
 
-mlflow.db
 
 __pycache__/
 origin/main
